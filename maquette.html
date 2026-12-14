@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CampusConnect — Maquette d'inscription (US08)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700&family=Nunito+Sans:wght@400;600;700&display=swap">
+<style>
+body{margin:0;min-height:100vh;background:#0E1526;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;box-sizing:border-box;font-family:'Nunito Sans',Arial,sans-serif}
+a{color:#B0481B}
+.back{color:#F5F7FA;opacity:.6;font-size:14px;text-decoration:none}.back:hover{opacity:1}
+button{font-family:inherit;cursor:pointer}
+button:disabled{cursor:not-allowed}
+#app{width:390px;height:844px;max-height:calc(100vh - 60px);border-radius:28px;overflow:hidden;box-shadow:0 20px 60px #0008}
+</style>
+</head>
+<body>
+<a class="back" href="./">← Accueil</a>
+<div id="app"></div>
+<script>
+var EVENTS=[
+ {id:'ia',title:'Conférence : IA et emploi',date:'Jeu. 8 janvier · 18h00',place:'Amphi A',capacity:40,left:2,desc:'Des professionnels présentent l’impact de l’IA sur les métiers du numérique, suivi de questions-réponses.'},
+ {id:'futsal',title:'Tournoi de futsal inter-promos',date:'Sam. 10 janvier · 14h00',place:'Gymnase du campus',capacity:16,left:0,desc:'Tournoi par équipes de 4 entre les promotions. Inscription individuelle.'},
+ {id:'bde',title:'Afterwork du BDE',date:'Ven. 16 janvier · 19h00',place:'Cafétéria',capacity:80,left:35,desc:'Soirée de rentrée organisée par le BDE pour se retrouver après les vacances.'}
+];
+function initial(){return{screen:'list',cur:'ia',connected:true,events:EVENTS.map(function(e){return Object.assign({},e)}),registered:{bde:true},msg:null}}
+var s=initial();
+function set(p){Object.assign(s,p);render()}
+var A={
+ goList:function(){set({screen:'list',msg:null})},
+ goMine:function(){set({screen:'mine',msg:null})},
+ toggleLogin:function(){set({connected:!s.connected,msg:null})},
+ login:function(){set({connected:true,msg:null})},
+ reset:function(){s=initial();render()},
+ open:function(id){set({screen:'detail',cur:id,msg:null})},
+ register:function(){
+  var cur=s.events.filter(function(e){return e.id===s.cur})[0];
+  if(!s.connected){set({msg:{kind:'warn',title:'Connexion requise',text:'Connectez-vous pour vous inscrire à cet événement. Aucune inscription n’a été créée.',login:true}});return}
+  if(s.registered[cur.id]){set({msg:{kind:'info',title:'Vous êtes déjà inscrit',text:'Votre inscription existante est conservée : aucune nouvelle inscription n’est créée.'}});return}
+  if(cur.left===0)return;
+  var evs=s.events.map(function(e){return e.id===cur.id?Object.assign({},e,{left:e.left-1}):e});
+  var r=Object.assign({},s.registered);r[cur.id]=true;
+  set({events:evs,registered:r,msg:{kind:'ok',title:'Inscription confirmée',text:'Votre place est réservée. Elle apparaît dans « Mes inscriptions ».'}})
+ }
+};
+document.getElementById('app').addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(!b||b.disabled)return;var a=b.getAttribute('data-a');if(a==='open')A.open(b.getAttribute('data-id'));else A[a]()});
+var H="font-family:'Rubik',Arial,sans-serif;";
+function render(){
+ var tabOn='border:none;border-radius:12px;height:44px;padding:0 14px;font-size:14px;font-weight:700;background:#E2622D;color:#16213A';
+ var tabOff='border:1px solid #3A4A6B;border-radius:12px;height:44px;padding:0 14px;font-size:14px;font-weight:700;background:transparent;color:#F5F7FA';
+ var badgeBase='align-self:flex-start;border-radius:10px;padding:3px 10px;font-size:13px;font-weight:700;';
+ var mine=s.events.filter(function(e){return s.registered[e.id]});
+ var card='text-align:left;background:#FCFDFE;border:1px solid #D5DCE6;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px;color:#46536A';
+ var body='';
+ if(s.screen==='list'){
+  body+='<h1 style="margin:0;'+H+'font-size:24px;color:#16213A">Événements à venir</h1>';
+  s.events.forEach(function(e){
+   var reg=s.connected&&!!s.registered[e.id];
+   var badge=reg?'Inscrit':(e.left===0?'Complet':e.left+' places restantes');
+   var st=badgeBase+(reg?'background:#DDF3E6;color:#14532D':(e.left===0?'background:#FDE2E2;color:#8A1C1C':'background:#E8EDF4;color:#16213A'));
+   body+='<button data-a="open" data-id="'+e.id+'" style="'+card+'"><span style="font-size:13px;font-weight:700;color:#B0481B;text-transform:uppercase;letter-spacing:1px">'+e.date+'</span><span style="'+H+'font-size:18px;font-weight:600;color:#16213A">'+e.title+'</span><span style="font-size:14px">'+e.place+'</span><span style="'+st+'">'+badge+'</span></button>';
+  });
+ } else if(s.screen==='detail'){
+  var cur=s.events.filter(function(e){return e.id===s.cur})[0];
+  var reg=s.connected&&!!s.registered[cur.id],full=cur.left===0;
+  var bb='margin-top:4px;width:100%;height:52px;border-radius:14px;font-size:17px;font-weight:700;';
+  var lab='S’inscrire',dis='',bst=bb+'border:none;background:#E2622D;color:#16213A';
+  if(reg){lab='Déjà inscrit';bst=bb+'border:2px solid #16213A;background:transparent;color:#16213A'}
+  else if(full){lab='Événement complet';dis=' disabled';bst=bb+'border:none;background:#D5DCE6;color:#46536A'}
+  var status=!s.connected?'non connecté':(reg?'Inscription confirmée':'Non inscrit');
+  body+='<button data-a="goList" style="align-self:flex-start;background:none;border:none;padding:0;height:44px;color:#B0481B;font-size:15px;font-weight:700">← Retour aux événements</button>'
+   +'<p style="margin:0;font-size:13px;font-weight:700;color:#B0481B;text-transform:uppercase;letter-spacing:1px">'+cur.date+'</p>'
+   +'<h1 style="margin:0;'+H+'font-size:26px;line-height:1.2;color:#16213A">'+cur.title+'</h1>'
+   +'<p style="margin:0;font-size:15px;line-height:1.5">'+cur.desc+'</p>'
+   +'<div style="background:#E8EDF4;border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:6px">'
+   +'<p style="margin:0;font-size:15px"><b style="color:#16213A">Lieu :</b> '+cur.place+'</p>'
+   +'<p style="margin:0;font-size:15px"><b style="color:#16213A">Places restantes :</b> '+cur.left+' / '+cur.capacity+'</p>'
+   +'<p style="margin:0;font-size:15px"><b style="color:#16213A">Mon statut :</b> '+status+'</p></div>'
+   +'<button data-a="register"'+dis+' style="'+bst+'">'+lab+'</button>';
+  if(s.msg){
+   var ms={ok:'background:#DDF3E6;color:#14532D',info:'background:#E8EDF4;color:#16213A',warn:'background:#FBE7DD;color:#16213A'}[s.msg.kind];
+   body+='<div role="status" style="border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;'+ms+'"><p style="margin:0;font-weight:700;font-size:15px">'+s.msg.title+'</p><p style="margin:0;font-size:14px;line-height:1.45">'+s.msg.text+'</p>'
+    +(s.msg.login?'<button data-a="login" style="align-self:flex-start;margin-top:4px;background:#16213A;color:#F5F7FA;border:none;border-radius:12px;height:44px;padding:0 16px;font-size:15px;font-weight:700">Se connecter</button>':'')+'</div>';
+  }
+ } else {
+  body+='<h1 style="margin:0;'+H+'font-size:24px;color:#16213A">Mes inscriptions</h1>';
+  var list=s.connected?mine:[];
+  if(!list.length)body+='<p style="margin:0;font-size:15px">'+(s.connected?'Aucune inscription pour le moment.':'Connectez-vous pour voir vos inscriptions.')+'</p>';
+  list.forEach(function(m){body+='<button data-a="open" data-id="'+m.id+'" style="'+card+'"><span style="'+H+'font-size:17px;font-weight:600;color:#16213A">'+m.title+'</span><span style="font-size:14px">'+m.date+' · '+m.place+'</span><span style="'+badgeBase+'background:#DDF3E6;color:#14532D">Confirmée</span></button>'});
+ }
+ document.getElementById('app').innerHTML=
+  '<div style="width:100%;height:100%;box-sizing:border-box;background:#F5F7FA;color:#46536A;display:flex;flex-direction:column;overflow:hidden">'
+  +'<div style="background:#16213A;padding:20px 20px 16px;display:flex;flex-direction:column;gap:12px"><div style="display:flex;align-items:center;justify-content:space-between">'
+  +'<p style="margin:0;'+H+'font-weight:700;font-size:22px;color:#F5F7FA">CampusConnect</p>'
+  +'<button data-a="toggleLogin" style="border:1px solid #3A4A6B;background:#1F2D4B;color:#F5F7FA;border-radius:22px;padding:0 14px;height:44px;font-size:14px;font-weight:700">'+(s.connected?'Se déconnecter':'Se connecter')+'</button></div>'
+  +'<div style="display:flex;gap:8px"><button data-a="goList" style="'+(s.screen==='mine'?tabOff:tabOn)+'">Événements</button><button data-a="goMine" style="'+(s.screen==='mine'?tabOn:tabOff)+'">Mes inscriptions ('+(s.connected?mine.length:0)+')</button></div></div>'
+  +'<p style="margin:0;background:#FBE7DD;color:#16213A;font-size:13px;font-weight:700;padding:8px 20px">Maquette · données fictives (jeu de démo CC-35)</p>'
+  +'<div style="flex:1;min-height:0;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:14px">'+body+'</div>'
+  +'<div style="border-top:1px solid #D5DCE6;padding:10px 20px;display:flex;justify-content:space-between;align-items:center"><p style="margin:0;font-size:12px;color:#6B778A">SPEC-01 · CA1 à CA4</p>'
+  +'<button data-a="reset" style="background:none;border:1px solid #D5DCE6;border-radius:12px;height:36px;padding:0 12px;font-size:13px;font-weight:700;color:#46536A">Réinitialiser la démo</button></div></div>';
+}
+render();
+</script>
+</body>
+</html>
