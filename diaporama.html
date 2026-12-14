@@ -14,17 +14,17 @@ x-shape, x-icon, x-embed { display: block }
 </style>
 <style>
 :root {
-  --ink: #16213A;
-  --paper: #F5F7FA;
-  --soft: #E8EDF4;
-  --card: #FCFDFE;
-  --line: #D5DCE6;
-  --body: #46536A;
-  --muted: #6B778A;
-  --accent: #E2622D;
-  --accent-text: #B0481B;
-  --accent-light: #F58A5C;
-  --on-dark: #C3CEDF;
+  --ink: #2E1065;
+  --paper: #F8F5FD;
+  --soft: #F0EAFB;
+  --card: #FDFCFF;
+  --line: #E2D9F3;
+  --body: #574A6E;
+  --muted: #7C6F93;
+  --accent: #EC4899;
+  --accent-text: #BE185D;
+  --accent-light: #F472B6;
+  --on-dark: #D8CCF0;
 }
 
 body { font-family: 'Nunito Sans', Arial, sans-serif; }
@@ -69,7 +69,7 @@ section.dark .small { color: var(--on-dark); }
 .card { background: var(--card); border: 2px solid var(--line); border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 12px; }
 .card p { font-size: 26px; }
 .card.tint { background: var(--soft); border-color: var(--soft); }
-section.dark .card { background: #1F2D4B; border-color: #2E3E60; }
+section.dark .card { background: #3B0F80; border-color: #4C1D95; }
 section.dark .card p { color: var(--on-dark); }
 
 .icon-dot { width: 72px; height: 72px; border-radius: 36px; background: var(--ink); display: flex; align-items: center; justify-content: center; margin-bottom: 8px; }
@@ -89,7 +89,7 @@ section.dark .icon-dot x-icon { color: var(--ink); }
 
 .code { font-family: 'Courier New', monospace; font-size: 24px; line-height: 1.45; color: var(--ink); background: var(--soft); border-radius: 16px; padding: 24px 28px; }
 
-.note { background: #FBE7DD; border-radius: 16px; padding: 20px 28px; display: flex; gap: 20px; align-items: center; }
+.note { background: #FCE7F3; border-radius: 16px; padding: 20px 28px; display: flex; gap: 20px; align-items: center; }
 .note p { font-size: 26px; color: var(--ink); }
 .note x-icon { width: 40px; height: 40px; color: var(--accent-text); }
 
@@ -108,12 +108,12 @@ section.dark .icon-dot x-icon { color: var(--ink); }
 <style>x-icon svg{width:100%;height:100%;display:block}
 x-shape[kind=arrow-right]{clip-path:polygon(0 30%,60% 30%,60% 0,100% 50%,60% 100%,60% 70%,0 70%)}
 @media screen{
- html,body{height:100%;overflow:hidden;background:#0E1526!important}
+ html,body{height:100%;overflow:hidden;background:#1E0B3A!important}
  body>section{position:absolute!important;left:50%;top:50%;margin:0!important;transform-origin:center center}
  body>section.off{display:none!important}
- .nav{position:fixed;bottom:14px;right:16px;display:flex;gap:8px;align-items:center;font:600 14px 'Nunito Sans',Arial,sans-serif;color:#F5F7FA;opacity:.35;transition:opacity .2s;z-index:10}
+ .nav{position:fixed;bottom:14px;right:16px;display:flex;gap:8px;align-items:center;font:600 14px 'Nunito Sans',Arial,sans-serif;color:#F8F5FD;opacity:.35;transition:opacity .2s;z-index:10}
  .nav:hover{opacity:1}
- .nav button,.nav a{background:#1F2D4B;color:#F5F7FA;border:1px solid #3A4A6B;border-radius:10px;height:34px;padding:0 12px;font:inherit;cursor:pointer;text-decoration:none;display:flex;align-items:center}
+ .nav button,.nav a{background:#3B0F80;color:#F8F5FD;border:1px solid #5B21B6;border-radius:10px;height:34px;padding:0 12px;font:inherit;cursor:pointer;text-decoration:none;display:flex;align-items:center}
 }
 @media print{
  @page{size:1920px 1080px;margin:0}
@@ -254,13 +254,13 @@ x-shape[kind=arrow-right]{clip-path:polygon(0 30%,60% 30%,60% 0,100% 50%,60% 100
 <h2>Une branche par story, une PR relue</h2>
 <div class="row" style="gap:16px; align-items:center; margin-bottom:40px">
 <p class="pill">feature/CC-24-confirmation</p>
-<x-shape kind="arrow-right" style="background:#E2622D; width:56px; height:28px"></x-shape>
+<x-shape kind="arrow-right" style="background:#EC4899; width:56px; height:28px"></x-shape>
 <p class="pill soft">Commit « CC-24: … »</p>
-<x-shape kind="arrow-right" style="background:#E2622D; width:56px; height:28px"></x-shape>
+<x-shape kind="arrow-right" style="background:#EC4899; width:56px; height:28px"></x-shape>
 <p class="pill soft">Pull Request</p>
-<x-shape kind="arrow-right" style="background:#E2622D; width:56px; height:28px"></x-shape>
+<x-shape kind="arrow-right" style="background:#EC4899; width:56px; height:28px"></x-shape>
 <p class="pill soft">Revue croisée</p>
-<x-shape kind="arrow-right" style="background:#E2622D; width:56px; height:28px"></x-shape>
+<x-shape kind="arrow-right" style="background:#EC4899; width:56px; height:28px"></x-shape>
 <p class="pill orange">Merge</p>
 </div>
 <div class="row grow" style="gap:48px">
